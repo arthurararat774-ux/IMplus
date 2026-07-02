@@ -1,0 +1,242 @@
+/* ---------- ԳԼԽԱՎՈՐ ՓՈՓՈԽԱԿԱՆՆԵՐԻ ԵՎ ՖՈՆԻ ՊԱՀՊԱՆՈՒՄ ---------- */
+:root {
+  --bg: #0b0a09;
+  --bg-alt: #141210;
+  --surface: #1b1713;
+  --surface-hi: #242019;
+  --line: #332c23;
+  --line-soft: #2a241d;
+  --text: #ede6d9;
+  --text-dim: #a89c8a;
+  --text-faint: #6f6558;
+  --gold: #c6a15b;
+  --gold-hi: #e6c98a;
+  --clay: #a8532b;
+  --clay-hi: #c76a3e;
+  --shadow: 0 30px 60px -20px rgba(0,0,0,.6);
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 40px; --s5: 64px; --s6: 96px; --s7: 140px;
+}
+
+/* Ֆոնի և տեքստի հիմնական կարգավորումներ */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -5%, rgba(198,161,91,.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(168,83,43,.08), transparent 60%);
+}
+
+h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; color: var(--text); margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, select { font-family: inherit; cursor: pointer; }
+
+/* Կառուցվածքային շերտ */
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--s4); }
+@media(max-width:640px){ .wrap { padding: 0 var(--s3); } }
+
+/* ---------- NAV / HEADER ---------- */
+header.scrolled {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  padding: 16px 0;
+  background: rgba(11,10,9,.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line-soft);
+}
+nav.wrap { display: flex; align-items: center; justify-content: space-between; }
+.logo { font-family: 'Fraunces', serif; font-size: 1.5rem; letter-spacing: .04em; }
+.logo span { color: var(--gold); font-style: italic; font-size: .9rem; }
+.nav-links { display: flex; gap: var(--s4); }
+.nav-links a { font-size: .88rem; color: var(--text-dim); transition: color .25s var(--ease); }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  font-size: .82rem; padding: 11px 22px; border: 1px solid var(--gold);
+  color: var(--gold); border-radius: 2px; transition: all .3s var(--ease);
+}
+.nav-cta:hover { background: var(--gold); color: #181410; }
+
+/* ---------- CATALOG PAGE CONTENT ---------- */
+.catalog-page {
+  padding-top: var(--s7);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Էջի Գլխամաս */
+.catalog-header {
+  margin-bottom: var(--s5);
+  border-bottom: 1px solid var(--line-soft);
+  padding-bottom: var(--s3);
+}
+.breadcrumbs {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+  margin-bottom: var(--s2);
+}
+.breadcrumbs a:hover { color: var(--gold); }
+
+.catalog-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.catalog-title-row h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.catalog-title-row h1 em { color: var(--gold); font-style: italic; }
+.catalog-meta-count { font-family: 'IBM Plex Mono', monospace; font-size: 0.85rem; color: var(--text-dim); }
+
+/* Ֆիլտրների հատված */
+.catalog-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--s4);
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.filter-group { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 8px 18px;
+  font-size: 0.82rem;
+  border-radius: 2px;
+  transition: all 0.3s var(--ease);
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--surface);
+}
+
+.sort-select {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  border-radius: 2px;
+  outline: none;
+}
+
+/* Ապրանքների Ցանց (GRID-Ի ՃԻՇՏ ԿԱՌՈՒՑՎԱԾՔԸ) */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s4);
+  margin-bottom: var(--s6);
+}
+@media(max-width: 960px) { .catalog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 600px) { .catalog-grid { grid-template-columns: 1fr; } }
+
+/* Ապրանքի Քարտ */
+.product-card {
+  background: linear-gradient(165deg, var(--surface), var(--bg-alt));
+  border: 1px solid var(--line-soft);
+  border-radius: 6px;
+  padding: var(--s3);
+  display: flex;
+  flex-direction: column;
+}
+
+.product-art {
+  height: 240px;
+  background: radial-gradient(circle at 50% 50%, rgba(198,161,91,0.06), transparent 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  border-radius: 4px;
+  margin-bottom: var(--s3);
+}
+.product-art svg {
+  width: 65%; height: 65%;
+  color: var(--text-dim);
+  transition: all 0.3s var(--ease);
+}
+.product-card:hover .product-art svg {
+  color: var(--gold-hi);
+  transform: scale(1.04);
+}
+
+.product-badge {
+  position: absolute;
+  top: 12px; left: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.62rem;
+  background: rgba(168, 83, 43, 0.15);
+  color: var(--clay-hi);
+  padding: 4px 10px;
+  border-radius: 2px;
+  text-transform: uppercase;
+  border: 1px solid rgba(168, 83, 43, 0.3);
+}
+
+/* Ինֆո բլոկի ուղղում՝ տեքստն ու գինը կողք կողքի */
+.product-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--s2);
+  margin-bottom: var(--s3);
+}
+.product-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  display: block;
+}
+.product-name {
+  font-size: 1.2rem;
+  margin-top: 4px;
+}
+.product-price {
+  font-family: 'Fraunces', serif;
+  color: var(--gold-hi);
+  font-size: 1.15rem;
+}
+
+/* Ներքևի հատված */
+.product-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--line-soft);
+  padding-top: var(--s2);
+  margin-top: auto; /* Հրում է դեպի հատակ */
+}
+.product-mat { font-size: 0.78rem; color: var(--text-dim); }
+.product-view-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 6px 14px;
+  font-size: 0.75rem;
+  border-radius: 2px;
+  transition: all 0.25s var(--ease);
+}
+.product-view-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ---------- FOOTER ---------- */
+footer {
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line-soft);
+  padding: var(--s4) 0;
+  margin-top: var(--s6);
+}
+.footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+.footer-bottom span { font-size: .76rem; color: var(--text-faint); }
+.social-row { display: flex; gap: 16px; }
+.social-row a { font-size: .76rem; color: var(--text-dim); }
+.social-row a:hover { color: var(--gold); }
